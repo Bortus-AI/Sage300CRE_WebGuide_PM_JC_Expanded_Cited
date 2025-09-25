@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sage 300 CRE — PM & Job Cost Tutorials (Expanded, Cited)</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">Sage 300 CRE</div>
+    <div class="meta">
+      <h1>Project Management (PJ) &amp; Job Cost (JC) — Expanded Tutorials <span class="small">(with citations)</span></h1>
+      <p class="small">Trainer web guide • generated September 22, 2025</p>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="darkToggle" class="action" title="Toggle dark mode">Dark</button>
+    <button id="printBtn" class="action" title="Print or Save as PDF">Print</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar" aria-label="Navigation">
+    <div class="searchbox">
+      <input type="search" id="siteSearch" placeholder="Search this guide…" aria-label="Search" />
+      <button id="clearSearch" title="Clear search">×</button>
+    </div>
+    <h3>Jump to</h3>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#pj-cr">PJ — Change Requests</a>
+      <a href="#pj-update-jc">PJ → JC — Update Job Estimate</a>
+      <a href="#pcco">Prime Contract Change Orders (PCCO)</a>
+      <a href="#cco">Commitment Change Orders (CCO)</a>
+      <a href="#jc-estimates">JC — Estimates</a>
+      <a href="#billing">Billing — AIA vs Cost-Based</a>
+      <a href="#gmp">GMP/CMAR — Contingency & Allowances</a>
+      <a href="#reports">Report Guides</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+      <a href="#labs">Hands‑On Labs</a>
+      <a href="#refs">References</a>
+      <a href="Sage300CRE_WebGuide_PM_JC_Expanded.pdf" download>⬇ Download PDF</a>
+    </nav>
+  </aside>
+
+  <article class="content">
+    <section id="overview">
+      <h2>Overview: How PJ + JC Work Together</h2>
+      <div class="flow">
+        <div class="flowbox"><span class="badge">PJ</span> Change Request</div>
+        <div class="arrow">→</div>
+        <div class="flowbox"><span class="badge">PJ</span> PCCO (Owner)</div>
+        <div class="arrow">→</div>
+        <div class="flowbox"><span class="badge">JC</span> CCO (Sub/PO)</div>
+        <div class="arrow">→</div>
+        <div class="flowbox"><span class="badge">JC</span> Estimate &amp; Commitments</div>
+        <div class="arrow">→</div>
+        <div class="flowbox"><span class="badge">Reports</span> Logs / EAC / Billing</div>
+      </div>
+      <div class="callout">
+        <b>Key setting:</b> Per job, <span class="kbd">Use PJ for Change Management</span> determines where change orders are entered and approved <b>[1]</b>.
+      </div>
+      <figure class="screenshot">
+        <figcaption>Insert a desktop/integration diagram (PJ ↔ JC)</figcaption>
+        <input type="file" accept="image/*" class="shotUpload" />
+      </figure>
+    </section>
+
+    <section id="pj-cr">
+      <h2>PJ — Create & Approve Change Requests (CR)</h2>
+      <p><b>Purpose:</b> Log scope changes, price/cost them, route for approval <i>before</i> they hit accounting <b>[1]</b>.</p>
+      <div class="twocol">
+        <div class="box">
+          <h3>Step‑by‑step</h3>
+          <ol class="checklist" data-list="pjcr">
+            <li><label><input type="checkbox" data-key="pjcr-1" />Open <b>PJ → Contract Control → Change Requests</b> and click <b>New</b> <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="pjcr-2" />Fill header: <i>Job</i>, <i>Description</i>, <i>Status</i> (start as <i>Pending</i>), <i>To/From</i> contacts, <i>Date</i>, optional <i>Schedule Impact</i> <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="pjcr-3" />On <b>Price/Cost Estimate</b> tab, enter <b>Price</b> (owner) and <b>Cost</b> (budget); apply markups <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="pjcr-4" />Attach backup (RFQ, emails) and set <b>Reason</b> (Owner/Contingency/Allowance) <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="pjcr-5" />Save. Print or email a Change Request form if required <b>[1]</b>.</label></li>
+          </ol>
+        </div>
+        <div class="box">
+          <h3>Pro tips & pitfalls</h3>
+          <ul>
+            <li><b>Do not</b> update JC yet unless work must begin (see next section) <b>[1]</b>.</li>
+            <li>Use a consistent <i>Status</i> set (Pending, Submitted, Approved, Denied, Voided) <b>[1]</b>.</li>
+            <li>Tag <b>Reason</b> to filter later (Owner vs Contingency vs Allowance) <b>[1]</b>.</li>
+            <li>For <b>price‑only</b> changes (no cost impact), leave cost at $0 <b>[1]</b>.</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="screenshot">
+        <figcaption>PJ → Change Requests (Header &amp; Price/Cost Estimate)</figcaption>
+        <input type="file" accept="image/*" class="shotUpload" />
+      </figure>
+    </section>
+
+    <section id="pj-update-jc">
+      <h2>PJ → JC — Update the Job Estimate (Pending or Approved)</h2>
+      <p>Push CR cost to <b>JC</b> so forecasts reflect reality — even before owner signs <b>[1]</b>.</p>
+      <div class="twocol">
+        <div class="box">
+          <h3>How‑to</h3>
+          <ol class="checklist" data-list="pj2jc">
+            <li><label><input type="checkbox" data-key="pj2jc-1" />Open your CR → <b>Price/Cost Estimate</b> → <b>Next Action → Update Job Estimate</b> <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="pj2jc-2" />Save when prompted. Choose <b>Pending</b> (forecast) or <b>Approved</b> (firm) and confirm <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="pj2jc-3" />Future CR edits auto‑sync to JC; verify on JC budget inquiry <b>[1]</b>.</label></li>
+          </ol>
+        </div>
+        <div class="box">
+          <h3>When to use which?</h3>
+          <table class="table">
+            <tr><th>Option</th><th>Use when…</th><th>Effect</th></tr>
+            <tr><td>Pending</td><td>Work must proceed; approval not final.</td><td>Adds to <b>Pending Changes</b> in JC.</td></tr>
+            <tr><td>Approved</td><td>Owner approval received; firm change.</td><td>Adds to <b>Approved Changes</b> (revises estimate).</td></tr>
+          </table>
+          <div class="warn"><b>Warning:</b> For <b>price‑only</b> COs, <u>do not</u> update JC — you’d inflate cost budget <b>[1]</b>.</div>
+        </div>
+      </div>
+      <figure class="screenshot">
+        <figcaption>“Update Job Estimate” dialog (Pending vs Approved)</figcaption>
+        <input type="file" accept="image/*" class="shotUpload" />
+      </figure>
+    </section>
+
+    <section id="pcco">
+      <h2>Create Prime Contract Change Orders (PCCO)</h2>
+      <p>Formal owner change that revises the <b>contract value</b> and (optionally) the <b>JC estimate</b> <b>[1]</b>.</p>
+      <div class="twocol">
+        <div class="box">
+          <h3>In Project Management (recommended)</h3>
+          <ol class="checklist" data-list="pcco">
+            <li><label><input type="checkbox" data-key="pcco-1" />Open <b>PJ → Contract Control → Change Orders</b> → <b>New</b> <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="pcco-2" />Fill header (Job, Number, To/From, Date, Schedule impact). Set <b>Status</b> to <b>Approved</b> if signed <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="pcco-3" />Check <b>Release to accounting</b> and <b>Revise contract amount</b> <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="pcco-4" />Add items via <b>Select Change Requests</b> (or create New CR inline) <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="pcco-5" />If needed, <b>Next Action → Update Job Estimate</b> (choose Approved) <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="pcco-6" />Save. (Accounting can post in Contracts.) Print/send CO form <b>[1]</b>.</label></li>
+          </ol>
+        </div>
+        <div class="box">
+          <h3>Common gotchas</h3>
+          <ul>
+            <li>Ensure each CO line maps to a <b>Contract Item</b> (SOV). Quick‑add if new <b>[1]</b>.</li>
+            <li>CO in PM but <b>not visible in JC</b>? Check job setting <i>Use PJ for Change Mgmt</i> <b>[1]</b>.</li>
+            <li>If using Contracts directly, use <b>Add/Edit JC CO Links</b> to tie revenue and budget <b>[1]</b>.</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="screenshot">
+        <figcaption>PJ → Change Orders (header + items)</figcaption>
+        <input type="file" accept="image/*" class="shotUpload" />
+      </figure>
+    </section>
+
+    <section id="cco">
+      <h2>Create Commitment Change Orders (CCO)</h2>
+      <p>Adjust subcontracts/POs (committed cost). Keeps the committed ledger accurate <b>[1]</b>.</p>
+      <div class="twocol">
+        <div class="box">
+          <h3>Steps</h3>
+          <ol class="checklist" data-list="cco">
+            <li><label><input type="checkbox" data-key="cco-1" />Open <b>PJ → Contract Control → Commitment COs</b> (or <b>JC → Tasks → Commitment COs</b>) <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="cco-2" />Select the <b>Commitment</b> (subcontract/PO) being changed <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="cco-3" />Add change lines (Cost Code/Category, +/– Amount). Add new lines if scope added <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="cco-4" />Set <b>Status</b>: Pending (forecast) or <b>Approved</b> <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="cco-5" />Release/post so the <b>Revised Commitment</b> updates in JC <b>[1]</b>.</label></li>
+          </ol>
+        </div>
+        <div class="box">
+          <h3>Tips</h3>
+          <ul>
+            <li>Use CCOs (not manual edits) to maintain an audit trail <b>[1]</b>.</li>
+            <li>Reference the related <b>PCCO/CR</b> in the description for traceability <b>[1]</b>.</li>
+            <li>Run <b>Committed Cost Detail</b> to confirm revised amounts <b>[1]</b>.</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="screenshot">
+        <figcaption>Commitment CO entry (header + lines)</figcaption>
+        <input type="file" accept="image/*" class="shotUpload" />
+      </figure>
+    </section>
+
+    <section id="jc-estimates">
+      <h2>JC — Estimates: Original vs Approved Changes (and Imports)</h2>
+      <div class="twocol">
+        <div class="box">
+          <h3>Manual maintenance</h3>
+          <ol class="checklist" data-list="jcest">
+            <li><label><input type="checkbox" data-key="jcest-1" />Open <b>JC → Tasks → Enter Estimates</b> <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="jcest-2" />If Original is finalized, add <b>Approved Estimate Changes</b> (don’t overwrite Original) <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="jcest-3" />Use <b>Extras</b> to separate Base (E1), Owner COs (E2), Contingency (E3), Allowances (E4) <b>[1]</b>.</label></li>
+          </ol>
+        </div>
+        <div class="box">
+          <h3>Import revised budgets</h3>
+          <ol class="checklist" data-list="jcimp">
+            <li><label><input type="checkbox" data-key="jcimp-1" />Prepare import file (Job/Extra/Cost Code/Category/Amount) <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="jcimp-2" />Go <b>JC → Tools → Import → Estimate</b> and tick <b>Import as Approved Change</b> <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="jcimp-3" />Review Import Report → <b>Tasks → Post Entries</b> <b>[1]</b>.</label></li>
+          </ol>
+          <div class="warn"><b>Avoid double labor:</b> Don’t re‑import labor lines already in Original Estimate <b>[1]</b>.</div>
+        </div>
+      </div>
+      <figure class="screenshot">
+        <figcaption>JC → Enter Estimates (Original vs Approved Changes)</figcaption>
+        <input type="file" accept="image/*" class="shotUpload" />
+      </figure>
+    </section>
+
+    <section id="billing">
+      <h2>Billing — AIA (SOV) vs Cost‑Based (T&amp;M/Cost‑Plus)</h2>
+      <div class="twocol">
+        <div class="box">
+          <h3>AIA / Progress Billing</h3>
+          <ol class="checklist" data-list="aia">
+            <li><label><input type="checkbox" data-key="aia-1" />Build SOV in <b>Contracts</b> (separate Contingency &amp; Allowances). Approve items <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="aia-2" />Enter <b>% complete or $ this period</b> per item; include approved COs <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="aia-3" />Handle <b>Stored Materials</b> and <b>Retainage</b> as needed <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="aia-4" />Print G702/G703; <b>Post</b> invoice to AR <b>[1]</b>.</label></li>
+          </ol>
+          <div class="tip">Align SOV to cost codes to use % complete comparison reports <b>[1]</b>.</div>
+        </div>
+        <div class="box">
+          <h3>Cost‑Based / T&amp;M</h3>
+          <ol class="checklist" data-list="tm">
+            <li><label><input type="checkbox" data-key="tm-1" />Set contract as Cost Reimbursable; attach <b>Rate Tables</b> <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="tm-2" />Post costs in JC → <b>Generate WIP</b> in Billing <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="tm-3" />Review billing worksheet (resolve WIP rejects) <b>[1]</b>.</label></li>
+            <li><label><input type="checkbox" data-key="tm-4" />Generate/print invoice; <b>Post</b> to AR <b>[1]</b>.</label></li>
+          </ol>
+          <div class="warn">Keep rate tables simple; test on a small sample to avoid WIP errors <b>[1]</b>.</div>
+        </div>
+      </div>
+      <figure class="screenshot">
+        <figcaption>Billing entry (AIA or T&amp;M worksheet)</figcaption>
+        <input type="file" accept="image/*" class="shotUpload" />
+      </figure>
+    </section>
+
+    <section id="gmp">
+      <h2>GMP/CMAR — Contingency &amp; Allowances</h2>
+      <div class="callout"><b>Objective:</b> Track drawdowns with a clean audit trail and clear owner communication <b>[1]</b>.</div>
+      <h3>Recommended setup</h3>
+      <table class="table">
+        <tr><th>Layer</th><th>Where</th><th>Setup</th><th>Why</th></tr>
+        <tr><td>Contract Items</td><td>Contracts</td><td>SOV lines for <b>Contingency</b> and <b>Allowances</b> (plus GC, Fee, etc.) <b>[1]</b>.</td><td>Clear SOV; easy CO mapping.</td></tr>
+        <tr><td>Extras</td><td>JC</td><td>E1 Base, E2 Owner COs, E3 Contingency, E4 Allowances <b>[1]</b>.</td><td>Clean reporting buckets.</td></tr>
+        <tr><td>Reasons</td><td>PJ</td><td>Owner, Contingency Use, Allowance Reconciliation <b>[1]</b>.</td><td>Filter CO/CR logs quickly.</td></tr>
+      </table>
+
+      <div class="twocol">
+        <div class="box">
+          <h3>Option A — Contingency as SOV line</h3>
+          <p>Owner PCCOs reduce <b>Contingency</b> and increase impacted items; contract stays under the GMP ceiling <b>[1]</b>.</p>
+        </div>
+        <div class="box">
+          <h3>Option B — Tracking CO</h3>
+          <p>Create an initial “parking” CO (negative lines). Later COs reclassify from it into real work items, creating a drawdown ledger <b>[1]</b>.</p>
+        </div>
+      </div>
+
+      <h3>Contingency Drawdown Helper</h3>
+      <p class="small">Use the interactive tool in the previous version of the web guide or your Excel template to track drawdowns period-by-period <b>[1]</b>.</p>
+
+      <figure class="screenshot">
+        <figcaption>Example SOV: separate Contingency &amp; Allowances items</figcaption>
+        <input type="file" accept="image/*" class="shotUpload" />
+      </figure>
+    </section>
+
+    <section id="reports">
+      <h2>Report Guides (what to run, why, how)</h2>
+      <div class="threecol">
+        <div class="box">
+          <h3>Job Cost (JC)</h3>
+          <ul>
+            <li><b>Job Cost as of Date</b> — budget vs actual vs committed; include/exclude pending <b>[1]</b>.</li>
+            <li><b>Committed Cost Detail</b> — subs/POs: original, COs, revised, billed, remaining <b>[1]</b>.</li>
+            <li><b>Entries by Job</b> — monthly transaction ledger for audit <b>[1]</b>.</li>
+            <li><b>Cost to Complete / EAC</b> — forecast remaining and margin <b>[1]</b>.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Project Management (PJ)</h3>
+          <ul>
+            <li><b>Change Request Log</b> — pipeline; filter pending/approved <b>[1]</b>.</li>
+            <li><b>Change Order Log</b> — owner CO register <b>[1]</b>.</li>
+            <li><b>RFI/Submittal/Minutes</b> — document logs that can drive COs <b>[1]</b>.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Contracts/Billing</h3>
+          <ul>
+            <li><b>Contract Billing Summary</b> — revised contract, billed to date, retainage <b>[1]</b>.</li>
+            <li><b>Contract CO Log</b> — COs by item/reason <b>[1]</b>.</li>
+            <li><b>AIA Invoice</b> — G702/G703 forms (print from Billing) <b>[1]</b>.</li>
+            <li><b>AR Aging by Job</b> — track outstanding pay apps <b>[1]</b>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>Troubleshooting & FAQs</h2>
+      <ul>
+        <li><b>“Change Orders” menu missing?</b> Job likely set to <i>Use PJ for Change Management</i> or user lacks record security for that job <b>[1]</b>.</li>
+        <li><b>Estimate won’t edit?</b> Original is finalized — use <b>Approved Estimate Changes</b> or import as approved, then <b>Post</b> <b>[1]</b>.</li>
+        <li><b>Reverse a posted CCO?</b> Enter an offsetting CCO (posted entries are immutable) <b>[1]</b>.</li>
+        <li><b>PCCO didn’t update JC?</b> In PJ, run <b>Update Job Estimate</b>; in Contracts, ensure JC links and that posting completed <b>[1]</b>.</li>
+        <li><b>Billing mismatch?</b> Verify SOV items match CO lines; include approved COs; check retainage and stored material settings <b>[1]</b>.</li>
+      </ul>
+    </section>
+
+    <section id="labs">
+      <h2>Hands‑On Labs (with checklists)</h2>
+      <details open class="details">
+        <summary>Lab A — Create a PCCO (with JC linking)</summary>
+        <ul class="checklist" data-list="labA">
+          <li><label><input type="checkbox" data-key="labA-1" />PJ → <b>Change Orders</b> → New → fill header (Approved + Release + Revise) <b>[1]</b>.</label></li>
+          <li><label><input type="checkbox" data-key="labA-2" />Add items via <b>Select Change Requests</b> (or create a New CR) <b>[1]</b>.</label></li>
+          <li><label><input type="checkbox" data-key="labA-3" />Next Action → <b>Update Job Estimate</b> (Approved) <b>[1]</b>.</label></li>
+          <li><label><input type="checkbox" data-key="labA-4" />Save → Accounting posts → Print CO form <b>[1]</b>.</label></li>
+        </ul>
+      </details>
+      <details class="details">
+        <summary>Lab B — Commitment CO in JC</summary>
+        <ul class="checklist" data-list="labB">
+          <li><label><input type="checkbox" data-key="labB-1" />JC → <b>Commitment COs</b> → select commitment <b>[1]</b>.</label></li>
+          <li><label><input type="checkbox" data-key="labB-2" />Add +/– lines (code/category); set <b>Approved</b> <b>[1]</b>.</label></li>
+          <li><label><input type="checkbox" data-key="labB-3" />Release/post; verify revised commitment on report <b>[1]</b>.</label></li>
+        </ul>
+      </details>
+      <details class="details">
+        <summary>Lab C — Update JC Estimate from a PJ Change Request</summary>
+        <ul class="checklist" data-list="labC">
+          <li><label><input type="checkbox" data-key="labC-1" />PJ → <b>Change Requests</b> → price on <b>Price/Cost Estimate</b> <b>[1]</b>.</label></li>
+          <li><label><input type="checkbox" data-key="labC-2" />Next Action → <b>Update Job Estimate</b> (Pending or Approved) <b>[1]</b>.</label></li>
+          <li><label><input type="checkbox" data-key="labC-3" />Open JC budget inquiry; confirm change landed <b>[1]</b>.</label></li>
+        </ul>
+      </details>
+      <details class="details">
+        <summary>Lab D — Import an Approved Estimate Change</summary>
+        <ul class="checklist" data-list="labD">
+          <li><label><input type="checkbox" data-key="labD-1" />Prepare import file (Job/Extra/Code/Category/Amount) <b>[1]</b>.</label></li>
+          <li><label><input type="checkbox" data-key="labD-2" />JC → <b>Tools → Import → Estimate</b> (tick <i>Import as Approved Change</i>) <b>[1]</b>.</label></li>
+          <li><label><input type="checkbox" data-key="labD-3" />Review Import Report → <b>Post Entries</b> → verify on report <b>[1]</b>.</label></li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="refs">
+      <h2>References</h2>
+      <ol>
+        <li><b>[1]</b> Internal training document provided by your team: “Sage 300 CRE Job Cost &amp; Project Management Guide (for Project Managers).docx”.</li>
+      </ol>
+      <p class="small">The PDF version of this guide is included alongside this page: <a href="Sage300CRE_WebGuide_PM_JC_Expanded.pdf" download>Download the PDF</a>.</p>
+    </section>
+  </article>
+</main>
+
+<footer class="footer">
+  <p>Use the upload buttons to embed screenshots from your environment. Click <b>Print</b> to save a clean PDF, or download the bundled PDF above.</p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
