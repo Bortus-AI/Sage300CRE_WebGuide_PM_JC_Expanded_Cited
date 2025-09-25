@@ -160,6 +160,45 @@
     alert(`Template download: ${templateId}\n\nThis would download a relevant template or checklist. In a full implementation, this would serve actual files from your resource library.`);
   };
 
+  // Quiz functionality
+  window.selectQuizAnswer = function(element, isCorrect) {
+    // Remove previous selections
+    const options = element.parentNode.querySelectorAll('li');
+    options.forEach(opt => opt.classList.remove('selected'));
+    
+    // Mark current selection
+    element.classList.add('selected');
+    
+    // Show feedback
+    const feedback = element.parentNode.parentNode.querySelector('#quiz-feedback');
+    if (feedback) {
+      feedback.style.display = 'block';
+      feedback.className = isCorrect ? 'quiz-feedback correct' : 'quiz-feedback incorrect';
+      
+      if (!isCorrect) {
+        feedback.innerHTML = '<b>Not quite right.</b> Think about the purpose of pending vs approved changes in project forecasting. Pending changes help with "what-if" scenarios and work that must proceed before final approval.';
+      }
+    }
+  };
+
+  // Feedback collection
+  window.submitFeedback = function() {
+    const feedbackText = qs('#feedbackText');
+    const rating = qs('input[name="rating"]:checked');
+    
+    if (!feedbackText || !rating) {
+      alert('Please provide both a rating and comments.');
+      return;
+    }
+    
+    // In a real implementation, this would submit to a backend
+    alert(`Thank you for your feedback!\n\nRating: ${rating.value}\nComments: ${feedbackText.value}\n\nYour feedback helps us improve the guide.`);
+    
+    // Clear form
+    feedbackText.value = '';
+    rating.checked = false;
+  };
+
   // Progress Tracking
   function updateProgress() {
     const allCheckboxes = qsa('.checklist input[type=checkbox]');
@@ -168,6 +207,7 @@
     
     const progressFill = qs('#progressFill');
     const progressText = qs('#progressText');
+    const totalTasks = qs('#totalTasks');
     
     if (progressFill) {
       progressFill.style.width = `${percentage}%`;
@@ -175,6 +215,10 @@
     
     if (progressText) {
       progressText.textContent = `${percentage}% Complete (${checkedBoxes.length}/${allCheckboxes.length} tasks)`;
+    }
+    
+    if (totalTasks) {
+      totalTasks.textContent = `${allCheckboxes.length}`;
     }
     
     // Store progress
