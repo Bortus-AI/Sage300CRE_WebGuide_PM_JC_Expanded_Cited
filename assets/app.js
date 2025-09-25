@@ -160,7 +160,34 @@
     alert(`Template download: ${templateId}\n\nThis would download a relevant template or checklist. In a full implementation, this would serve actual files from your resource library.`);
   };
 
-  // Quiz functionality
+  // Quiz functionality with specific feedback for each quiz
+  const quizFeedback = {
+    'change-management': {
+      correct: '<b>Correct!</b> Pending changes appear in the "Pending Changes" column for forecasting purposes, while Approved changes actually revise the estimate totals. This allows you to track work that must proceed before final approval.',
+      incorrect: '<b>Not quite right.</b> Think about the purpose of pending vs approved changes in project forecasting. Pending changes help with "what-if" scenarios and work that must proceed before final approval.'
+    },
+    'pcco': {
+      correct: '<b>Excellent!</b> These two checkboxes ensure that approved changes are properly processed through accounting and that the contract value reflects the change order amount.',
+      incorrect: '<b>Try again.</b> For approved Prime Contract Change Orders, you need to ensure the change affects both the accounting records and the contract value.'
+    },
+    'estimates': {
+      correct: '<b>Perfect!</b> This maintains the integrity of the Original Estimate while properly tracking approved changes separately, which is essential for audit trails and reporting.',
+      incorrect: '<b>Not correct.</b> Never overwrite the Original Estimate once it\'s finalized. Always maintain the base estimate and track changes separately.'
+    },
+    'cco': {
+      correct: '<b>Right!</b> Releasing/posting a CCO updates the commitment amounts in Job Cost reports, ensuring your committed cost reports show the revised amounts.',
+      incorrect: '<b>Not quite.</b> The primary purpose of releasing/posting a CCO is to update the commitment ledger and reports in Job Cost.'
+    },
+    'gmp': {
+      correct: '<b>Correct!</b> This organization provides clean reporting buckets that separate base work from changes, contingency usage, and allowance drawdowns.',
+      incorrect: '<b>Try again.</b> For GMP contracts, the Extra organization should reflect the different types of costs: base work, owner changes, contingency, and allowances.'
+    },
+    'troubleshooting': {
+      correct: '<b>Exactly right!</b> This is the most common cause. When "Use PJ for Change Management" is enabled, change orders are managed in the Project Management module instead of Job Cost.',
+      incorrect: '<b>Not the main issue.</b> This is typically a configuration or security issue, not a technical problem with the software installation.'
+    }
+  };
+
   window.selectQuizAnswer = function(element, isCorrect) {
     // Remove previous selections
     const options = element.parentNode.querySelectorAll('li');
@@ -169,15 +196,25 @@
     // Mark current selection
     element.classList.add('selected');
     
+    // Determine quiz type from the heading
+    const quizContainer = element.closest('.quiz-container');
+    const heading = quizContainer.querySelector('h3').textContent;
+    let quizType = 'change-management'; // default
+    
+    if (heading.includes('Prime Contract')) quizType = 'pcco';
+    else if (heading.includes('Job Cost Estimates')) quizType = 'estimates';
+    else if (heading.includes('Commitment Change Orders')) quizType = 'cco';
+    else if (heading.includes('GMP/CMAR')) quizType = 'gmp';
+    else if (heading.includes('Troubleshooting')) quizType = 'troubleshooting';
+    
     // Show feedback
-    const feedback = element.parentNode.parentNode.querySelector('#quiz-feedback');
+    const feedback = quizContainer.querySelector('.quiz-feedback');
     if (feedback) {
       feedback.style.display = 'block';
       feedback.className = isCorrect ? 'quiz-feedback correct' : 'quiz-feedback incorrect';
       
-      if (!isCorrect) {
-        feedback.innerHTML = '<b>Not quite right.</b> Think about the purpose of pending vs approved changes in project forecasting. Pending changes help with "what-if" scenarios and work that must proceed before final approval.';
-      }
+      const feedbackData = quizFeedback[quizType];
+      feedback.innerHTML = isCorrect ? feedbackData.correct : feedbackData.incorrect;
     }
   };
 

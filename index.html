@@ -588,7 +588,7 @@
         </ul>
       </details>
       
-      <!-- Interactive Quiz -->
+      <!-- Interactive Quiz 1 -->
       <div class="quiz-container">
         <h3>🧠 Knowledge Check: Change Management</h3>
         <div class="quiz-question">
@@ -602,8 +602,97 @@
           <li onclick="selectQuizAnswer(this, false)">There's no difference - both update the estimate the same way</li>
         </ul>
         
-        <div id="quiz-feedback" class="quiz-feedback" style="display: none;">
-          <b>Correct!</b> Pending changes appear in the "Pending Changes" column for forecasting purposes, while Approved changes actually revise the estimate totals. This allows you to track work that must proceed before final approval.
+        <div class="quiz-feedback" style="display: none;">
+        </div>
+      </div>
+
+      <!-- Interactive Quiz 2 -->
+      <div class="quiz-container">
+        <h3>🧠 Knowledge Check: Prime Contract Change Orders</h3>
+        <div class="quiz-question">
+          When creating a Prime Contract Change Order (PCCO) in Project Management, which two checkboxes should you ALWAYS check for approved changes?
+        </div>
+        
+        <ul class="quiz-options">
+          <li onclick="selectQuizAnswer(this, false)">Create backup and Send email</li>
+          <li onclick="selectQuizAnswer(this, true)">Release to accounting and Revise contract amount</li>
+          <li onclick="selectQuizAnswer(this, false)">Update job estimate and Create commitment</li>
+          <li onclick="selectQuizAnswer(this, false)">Print form and Archive document</li>
+        </ul>
+        
+        <div class="quiz-feedback" style="display: none;">
+        </div>
+      </div>
+
+      <!-- Interactive Quiz 3 -->
+      <div class="quiz-container">
+        <h3>🧠 Knowledge Check: Job Cost Estimates</h3>
+        <div class="quiz-question">
+          If the Original Estimate is finalized and you need to add approved changes, what should you do?
+        </div>
+        
+        <ul class="quiz-options">
+          <li onclick="selectQuizAnswer(this, false)">Overwrite the Original Estimate with new amounts</li>
+          <li onclick="selectQuizAnswer(this, true)">Add Approved Estimate Changes (don't overwrite Original)</li>
+          <li onclick="selectQuizAnswer(this, false)">Create a new job with the revised estimate</li>
+          <li onclick="selectQuizAnswer(this, false)">Delete the Original and start fresh</li>
+        </ul>
+        
+        <div class="quiz-feedback" style="display: none;">
+        </div>
+      </div>
+
+      <!-- Interactive Quiz 4 -->
+      <div class="quiz-container">
+        <h3>🧠 Knowledge Check: Commitment Change Orders</h3>
+        <div class="quiz-question">
+          What happens when you release/post a Commitment Change Order (CCO)?
+        </div>
+        
+        <ul class="quiz-options">
+          <li onclick="selectQuizAnswer(this, false)">It automatically creates a Prime Contract Change Order</li>
+          <li onclick="selectQuizAnswer(this, true)">The Revised Commitment amount updates in JC reports</li>
+          <li onclick="selectQuizAnswer(this, false)">It sends an email notification to the subcontractor</li>
+          <li onclick="selectQuizAnswer(this, false)">It locks the original commitment from further changes</li>
+        </ul>
+        
+        <div class="quiz-feedback" style="display: none;">
+        </div>
+      </div>
+
+      <!-- Interactive Quiz 5 -->
+      <div class="quiz-container">
+        <h3>🧠 Knowledge Check: GMP/CMAR Best Practices</h3>
+        <div class="quiz-question">
+          In a GMP contract setup, what's the recommended way to organize Extras in Job Cost?
+        </div>
+        
+        <ul class="quiz-options">
+          <li onclick="selectQuizAnswer(this, false)">E1 Labor, E2 Materials, E3 Equipment, E4 Overhead</li>
+          <li onclick="selectQuizAnswer(this, true)">E1 Base, E2 Owner COs, E3 Contingency, E4 Allowances</li>
+          <li onclick="selectQuizAnswer(this, false)">E1 Phase 1, E2 Phase 2, E3 Phase 3, E4 Phase 4</li>
+          <li onclick="selectQuizAnswer(this, false)">E1 Pending, E2 Approved, E3 Billed, E4 Remaining</li>
+        </ul>
+        
+        <div class="quiz-feedback" style="display: none;">
+        </div>
+      </div>
+
+      <!-- Interactive Quiz 6 -->
+      <div class="quiz-container">
+        <h3>🧠 Knowledge Check: Troubleshooting</h3>
+        <div class="quiz-question">
+          A user complains that the "Change Orders" menu is missing from their Job Cost module. What's the most likely cause?
+        </div>
+        
+        <ul class="quiz-options">
+          <li onclick="selectQuizAnswer(this, false)">The software needs to be reinstalled</li>
+          <li onclick="selectQuizAnswer(this, false)">They don't have the Job Cost module license</li>
+          <li onclick="selectQuizAnswer(this, true)">Job is set to "Use PJ for Change Management" or user lacks record security</li>
+          <li onclick="selectQuizAnswer(this, false)">The database connection is broken</li>
+        </ul>
+        
+        <div class="quiz-feedback" style="display: none;">
         </div>
       </div>
     </section>
