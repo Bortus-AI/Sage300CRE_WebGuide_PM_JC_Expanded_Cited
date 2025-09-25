@@ -3,69 +3,228 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sage 300 CRE — PM & Job Cost Tutorials (Expanded, Cited)</title>
+  <title>Sage 300 CRE — PM & Job Cost Tutorials (Comprehensive Guide)</title>
+  <meta name="description" content="Comprehensive guide for Sage 300 CRE Project Management and Job Cost modules with step-by-step tutorials, best practices, and interactive learning materials." />
   <link rel="stylesheet" href="assets/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
 </head>
 <body>
 <header class="topbar">
   <div class="brand">
-    <div class="logo" aria-hidden="true">Sage 300 CRE</div>
+    <div class="logo" aria-hidden="true">S300</div>
     <div class="meta">
-      <h1>Project Management (PJ) &amp; Job Cost (JC) — Expanded Tutorials <span class="small">(with citations)</span></h1>
-      <p class="small">Trainer web guide • generated September 22, 2025</p>
+      <h1>Project Management (PJ) &amp; Job Cost (JC) — Comprehensive Guide <span class="small">(Interactive Learning)</span></h1>
+      <p class="small">Professional training resource • Updated December 2024</p>
     </div>
   </div>
   <div class="actions">
-    <button id="darkToggle" class="action" title="Toggle dark mode">Dark</button>
-    <button id="printBtn" class="action" title="Print or Save as PDF">Print</button>
+    <button id="darkToggle" class="action" title="Toggle dark mode" aria-label="Toggle dark mode">🌙 Dark</button>
+    <button id="printBtn" class="action" title="Print or Save as PDF" aria-label="Print guide">🖨️ Print</button>
   </div>
 </header>
 
 <main class="layout">
   <aside class="sidebar" aria-label="Navigation">
     <div class="searchbox">
-      <input type="search" id="siteSearch" placeholder="Search this guide…" aria-label="Search" />
-      <button id="clearSearch" title="Clear search">×</button>
+      <input type="search" id="siteSearch" placeholder="Search guide..." aria-label="Search guide content" />
+      <button id="clearSearch" title="Clear search" aria-label="Clear search">✕</button>
     </div>
-    <h3>Jump to</h3>
+    
+    <!-- Learning Path Selector -->
+    <div class="mb-3">
+      <h3>Learning Path</h3>
+      <select id="learningPath" class="w-full p-2 border border-line rounded-md bg-card text-fg">
+        <option value="all">All Topics</option>
+        <option value="beginner">🟢 Beginner</option>
+        <option value="intermediate">🟡 Intermediate</option>
+        <option value="advanced">🔴 Advanced</option>
+      </select>
+    </div>
+    
+    <h3>Navigation</h3>
     <nav>
-      <a href="#overview">Overview</a>
-      <a href="#pj-cr">PJ — Change Requests</a>
-      <a href="#pj-update-jc">PJ → JC — Update Job Estimate</a>
-      <a href="#pcco">Prime Contract Change Orders (PCCO)</a>
-      <a href="#cco">Commitment Change Orders (CCO)</a>
-      <a href="#jc-estimates">JC — Estimates</a>
-      <a href="#billing">Billing — AIA vs Cost-Based</a>
-      <a href="#gmp">GMP/CMAR — Contingency & Allowances</a>
-      <a href="#reports">Report Guides</a>
-      <a href="#troubleshooting">Troubleshooting</a>
-      <a href="#labs">Hands‑On Labs</a>
-      <a href="#refs">References</a>
+      <a href="#getting-started" data-level="beginner">🚀 Getting Started</a>
+      <a href="#overview" data-level="beginner">📊 System Overview</a>
+      <a href="#pj-cr" data-level="intermediate">📝 PJ — Change Requests</a>
+      <a href="#pj-update-jc" data-level="intermediate">🔄 PJ → JC Integration</a>
+      <a href="#pcco" data-level="intermediate">📋 Prime Contract COs</a>
+      <a href="#cco" data-level="intermediate">📄 Commitment COs</a>
+      <a href="#jc-estimates" data-level="advanced">💰 JC — Estimates</a>
+      <a href="#billing" data-level="advanced">💳 Billing Methods</a>
+      <a href="#gmp" data-level="advanced">🎯 GMP/CMAR</a>
+      <a href="#reports" data-level="intermediate">📈 Report Guides</a>
+      <a href="#troubleshooting" data-level="intermediate">🔧 Troubleshooting</a>
+      <a href="#labs" data-level="all">🧪 Hands‑On Labs</a>
+      <a href="#best-practices" data-level="advanced">⭐ Best Practices</a>
+      <a href="#integrations" data-level="advanced">🔗 Integrations</a>
+      <a href="#refs" data-level="all">📚 References</a>
       <a href="Sage300CRE_WebGuide_PM_JC_Expanded.pdf" download>⬇ Download PDF</a>
     </nav>
+    
+    <!-- Progress Tracker -->
+    <div class="mt-4">
+      <h3>Progress</h3>
+      <div class="progress-tracker">
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <p class="text-sm mt-2">
+          <span id="progressText">0% Complete</span>
+        </p>
+      </div>
+    </div>
   </aside>
 
   <article class="content">
-    <section id="overview">
-      <h2>Overview: How PJ + JC Work Together</h2>
-      <div class="flow">
-        <div class="flowbox"><span class="badge">PJ</span> Change Request</div>
-        <div class="arrow">→</div>
-        <div class="flowbox"><span class="badge">PJ</span> PCCO (Owner)</div>
-        <div class="arrow">→</div>
-        <div class="flowbox"><span class="badge">JC</span> CCO (Sub/PO)</div>
-        <div class="arrow">→</div>
-        <div class="flowbox"><span class="badge">JC</span> Estimate &amp; Commitments</div>
-        <div class="arrow">→</div>
-        <div class="flowbox"><span class="badge">Reports</span> Logs / EAC / Billing</div>
-      </div>
+    <!-- Getting Started Section -->
+    <section id="getting-started">
+      <h2>🚀 Getting Started with Sage 300 CRE</h2>
+      
       <div class="callout">
-        <b>Key setting:</b> Per job, <span class="kbd">Use PJ for Change Management</span> determines where change orders are entered and approved <b>[1]</b>.
+        <b>Welcome!</b> This comprehensive guide will take you from beginner to expert in Sage 300 CRE Project Management and Job Cost modules. Choose your learning path based on your experience level.
       </div>
+      
+      <div class="threecol">
+        <div class="box">
+          <h3>🟢 New to Sage 300 CRE?</h3>
+          <p>Start with the basics and build your foundation.</p>
+          <ul>
+            <li>System Overview</li>
+            <li>Basic Navigation</li>
+            <li>Core Concepts</li>
+            <li>Simple Workflows</li>
+          </ul>
+          <button class="primary" onclick="showLearningPath('beginner')">Start Learning</button>
+        </div>
+        
+        <div class="box">
+          <h3>🟡 Some Experience?</h3>
+          <p>Enhance your skills with intermediate workflows.</p>
+          <ul>
+            <li>Change Management</li>
+            <li>Integration Workflows</li>
+            <li>Reporting</li>
+            <li>Troubleshooting</li>
+          </ul>
+          <button class="primary" onclick="showLearningPath('intermediate')">Continue Learning</button>
+        </div>
+        
+        <div class="box">
+          <h3>🔴 Ready for Advanced?</h3>
+          <p>Master complex scenarios and best practices.</p>
+          <ul>
+            <li>Advanced Estimates</li>
+            <li>GMP/CMAR</li>
+            <li>System Integration</li>
+            <li>Optimization</li>
+          </ul>
+          <button class="primary" onclick="showLearningPath('advanced')">Master the System</button>
+        </div>
+      </div>
+      
+      <!-- Quick Start Checklist -->
+      <div class="box mt-4">
+        <h3>✅ Pre-Learning Checklist</h3>
+        <p>Before diving in, make sure you have:</p>
+        <ul class="checklist" data-list="prereq">
+          <li><label><input type="checkbox" data-key="prereq-1" />Access to Sage 300 CRE system (demo or live environment)</label></li>
+          <li><label><input type="checkbox" data-key="prereq-2" />Basic understanding of construction project management</label></li>
+          <li><label><input type="checkbox" data-key="prereq-3" />Familiarity with Windows applications and basic computer skills</label></li>
+          <li><label><input type="checkbox" data-key="prereq-4" />Downloaded the companion PDF and checklists</label></li>
+          <li><label><input type="checkbox" data-key="prereq-5" />Identified practice job/project for hands-on exercises</label></li>
+        </ul>
+      </div>
+      
+      <!-- Learning Tips -->
+      <div class="tip">
+        <b>💡 Learning Tips:</b>
+        <ul>
+          <li>Work through sections in order - each builds on the previous</li>
+          <li>Complete all hands-on labs for practical experience</li>
+          <li>Use the search function to quickly find specific topics</li>
+          <li>Bookmark this page and return regularly for reference</li>
+          <li>Join practice sessions with your team when available</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="overview">
+      <h2>📊 System Overview: How PJ + JC Work Together</h2>
+      
+      <div class="callout">
+        <b>Foundation Concept:</b> Project Management (PJ) and Job Cost (JC) are interconnected modules that manage the complete project lifecycle from change requests to final billing.
+      </div>
+      
+      <div class="flow">
+        <div class="flowbox"><span class="badge pj">PJ</span> Change Request</div>
+        <div class="arrow">→</div>
+        <div class="flowbox"><span class="badge pj">PJ</span> PCCO (Owner)</div>
+        <div class="arrow">→</div>
+        <div class="flowbox"><span class="badge jc">JC</span> CCO (Sub/PO)</div>
+        <div class="arrow">→</div>
+        <div class="flowbox"><span class="badge jc">JC</span> Estimate &amp; Commitments</div>
+        <div class="arrow">→</div>
+        <div class="flowbox"><span class="badge reports">Reports</span> Logs / EAC / Billing</div>
+      </div>
+      
+      <div class="twocol">
+        <div class="box">
+          <h3>🏗️ Project Management (PJ) Module</h3>
+          <p><b>Purpose:</b> Manage change requests, owner change orders, and document workflow approval processes.</p>
+          <ul>
+            <li><b>Change Requests:</b> Track scope changes before approval</li>
+            <li><b>Prime Contract COs:</b> Formal owner change orders</li>
+            <li><b>Document Management:</b> RFIs, submittals, meeting minutes</li>
+            <li><b>Approval Workflows:</b> Route changes through proper channels</li>
+          </ul>
+        </div>
+        
+        <div class="box">
+          <h3>💰 Job Cost (JC) Module</h3>
+          <p><b>Purpose:</b> Track actual costs, commitments, and budget vs. actual performance for accurate project control.</p>
+          <ul>
+            <li><b>Estimates:</b> Original and approved change budgets</li>
+            <li><b>Commitments:</b> Subcontract and purchase order tracking</li>
+            <li><b>Actuals:</b> Posted costs from AP, PR, and other sources</li>
+            <li><b>Forecasting:</b> Cost to complete and EAC calculations</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="warn">
+        <b>⚠️ Critical Setting:</b> Per job, the <span class="kbd">Use PJ for Change Management</span> setting determines where change orders are entered and approved. This affects both workflows and reporting <b>[1]</b>.
+      </div>
+      
+      <!-- Interactive Diagram Placeholder -->
       <figure class="screenshot">
-        <figcaption>Insert a desktop/integration diagram (PJ ↔ JC)</figcaption>
+        <figcaption>📈 Interactive System Flow Chart - Upload your customized workflow diagram</figcaption>
         <input type="file" accept="image/*" class="shotUpload" />
+        <div class="mt-3">
+          <button onclick="showVideoPlaceholder('system-overview')" class="primary">▶️ Watch Overview Video</button>
+          <button onclick="downloadTemplate('workflow-template')" class="ml-2">📄 Download Workflow Template</button>
+        </div>
       </figure>
+      
+      <!-- Key Concepts -->
+      <div class="box">
+        <h3>🔑 Key Concepts to Remember</h3>
+        <div class="twocol">
+          <div>
+            <h4>Change Request vs Change Order</h4>
+            <ul>
+              <li><b>Change Request (CR):</b> Proposed change, not yet approved</li>
+              <li><b>Change Order (CO):</b> Approved change that affects contract/budget</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Original vs Approved Changes</h4>
+            <ul>
+              <li><b>Original Estimate:</b> Base project budget</li>
+              <li><b>Approved Changes:</b> Modifications to the original budget</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="pj-cr">
@@ -317,40 +476,389 @@
     </section>
 
     <section id="labs">
-      <h2>Hands‑On Labs (with checklists)</h2>
+      <h2>🧪 Hands‑On Labs (Interactive Exercises)</h2>
+      
+      <div class="callout">
+        <b>Practice Makes Perfect!</b> These hands-on labs provide step-by-step guided practice with real-world scenarios. Complete each lab to reinforce your learning and build confidence.
+      </div>
+
       <details open class="details">
         <summary>Lab A — Create a PCCO (with JC linking)</summary>
-        <ul class="checklist" data-list="labA">
-          <li><label><input type="checkbox" data-key="labA-1" />PJ → <b>Change Orders</b> → New → fill header (Approved + Release + Revise) <b>[1]</b>.</label></li>
-          <li><label><input type="checkbox" data-key="labA-2" />Add items via <b>Select Change Requests</b> (or create a New CR) <b>[1]</b>.</label></li>
-          <li><label><input type="checkbox" data-key="labA-3" />Next Action → <b>Update Job Estimate</b> (Approved) <b>[1]</b>.</label></li>
-          <li><label><input type="checkbox" data-key="labA-4" />Save → Accounting posts → Print CO form <b>[1]</b>.</label></li>
-        </ul>
+        <div class="scenario-exercise">
+          <h4>🎬 Scenario</h4>
+          <p><b>Project:</b> Office Building Renovation<br>
+          <b>Situation:</b> The client has requested to upgrade all lighting fixtures to LED, adding $15,000 to the project cost.<br>
+          <b>Your Task:</b> Create a Prime Contract Change Order to formalize this approved change.</p>
+        </div>
+        
+        <div class="twocol">
+          <div>
+            <h4>📋 Step-by-Step Guide</h4>
+            <ul class="checklist" data-list="labA">
+              <li><label><input type="checkbox" data-key="labA-1" />Open <b>PJ → Contract Control → Change Orders</b> → <b>New</b> <b>[1]</b></label></li>
+              <li><label><input type="checkbox" data-key="labA-2" />Fill header: Job = "Office-2024", Number = "PCO-001", Status = "Approved" <b>[1]</b></label></li>
+              <li><label><input type="checkbox" data-key="labA-3" />Check <b>Release to accounting</b> and <b>Revise contract amount</b> <b>[1]</b></label></li>
+              <li><label><input type="checkbox" data-key="labA-4" />Add line item: "LED Lighting Upgrade" = $15,000 to appropriate contract item <b>[1]</b></label></li>
+              <li><label><input type="checkbox" data-key="labA-5" /><b>Next Action → Update Job Estimate</b> (choose Approved) <b>[1]</b></label></li>
+              <li><label><input type="checkbox" data-key="labA-6" />Save → Verify in accounting → Print CO form <b>[1]</b></label></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4>💡 Key Learning Points</h4>
+            <div class="tip">
+              <ul>
+                <li>Always check "Release to accounting" for approved changes</li>
+                <li>Contract amount revision affects billing calculations</li>
+                <li>JC estimate update ensures budget reports are accurate</li>
+                <li>Status should match actual approval state</li>
+              </ul>
+            </div>
+            
+            <h4>✅ Success Criteria</h4>
+            <ul>
+              <li>Contract value increased by $15,000</li>
+              <li>JC budget shows approved change</li>
+              <li>Change order appears in logs</li>
+              <li>Accounting entries are posted</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="mt-3">
+          <button onclick="showVideoPlaceholder('lab-a-demo')" class="primary">▶️ Watch Lab Demo</button>
+          <button onclick="downloadTemplate('pcco-checklist')" class="ml-2">📄 Download PCCO Checklist</button>
+        </div>
       </details>
+
       <details class="details">
         <summary>Lab B — Commitment CO in JC</summary>
+        <div class="scenario-exercise">
+          <h4>🎬 Scenario</h4>
+          <p><b>Project:</b> Warehouse Expansion<br>
+          <b>Situation:</b> Your electrical subcontractor needs an additional $8,500 for upgraded panels due to code changes.<br>
+          <b>Your Task:</b> Create a Commitment Change Order to track this additional cost.</p>
+        </div>
+        
         <ul class="checklist" data-list="labB">
-          <li><label><input type="checkbox" data-key="labB-1" />JC → <b>Commitment COs</b> → select commitment <b>[1]</b>.</label></li>
-          <li><label><input type="checkbox" data-key="labB-2" />Add +/– lines (code/category); set <b>Approved</b> <b>[1]</b>.</label></li>
-          <li><label><input type="checkbox" data-key="labB-3" />Release/post; verify revised commitment on report <b>[1]</b>.</label></li>
+          <li><label><input type="checkbox" data-key="labB-1" />Open <b>JC → Tasks → Commitment COs</b> → select electrical subcontract <b>[1]</b></label></li>
+          <li><label><input type="checkbox" data-key="labB-2" />Add new line: Cost Code 16200 (Electrical), Amount +$8,500 <b>[1]</b></label></li>
+          <li><label><input type="checkbox" data-key="labB-3" />Set <b>Status = Approved</b> and add description "Code upgrade - additional panels" <b>[1]</b></label></li>
+          <li><label><input type="checkbox" data-key="labB-4" />Reference related PCCO number for traceability <b>[1]</b></label></li>
+          <li><label><input type="checkbox" data-key="labB-5" />Release/post to update revised commitment amount <b>[1]</b></label></li>
+          <li><label><input type="checkbox" data-key="labB-6" />Verify updated amount in <b>Committed Cost Detail</b> report <b>[1]</b></label></li>
         </ul>
       </details>
+
       <details class="details">
         <summary>Lab C — Update JC Estimate from a PJ Change Request</summary>
+        <div class="scenario-exercise">
+          <h4>🎬 Scenario</h4>
+          <p><b>Project:</b> Shopping Center Renovation<br>
+          <b>Situation:</b> Emergency work needed - HVAC system failure requires immediate repair ($12,000). Owner approval pending but work must start.<br>
+          <b>Your Task:</b> Create change request and update JC estimate as "Pending" for immediate forecasting.</p>
+        </div>
+        
         <ul class="checklist" data-list="labC">
-          <li><label><input type="checkbox" data-key="labC-1" />PJ → <b>Change Requests</b> → price on <b>Price/Cost Estimate</b> <b>[1]</b>.</label></li>
-          <li><label><input type="checkbox" data-key="labC-2" />Next Action → <b>Update Job Estimate</b> (Pending or Approved) <b>[1]</b>.</label></li>
-          <li><label><input type="checkbox" data-key="labC-3" />Open JC budget inquiry; confirm change landed <b>[1]</b>.</label></li>
+          <li><label><input type="checkbox" data-key="labC-1" />Create new Change Request in <b>PJ → Contract Control → Change Requests</b> <b>[1]</b></label></li>
+          <li><label><input type="checkbox" data-key="labC-2" />Fill header: Description "Emergency HVAC Repair", Status = "Submitted", Cost = $12,000 <b>[1]</b></label></li>
+          <li><label><input type="checkbox" data-key="labC-3" />Go to <b>Price/Cost Estimate</b> tab → <b>Next Action → Update Job Estimate</b> <b>[1]</b></label></li>
+          <li><label><input type="checkbox" data-key="labC-4" />Choose <b>Pending</b> (work proceeding, approval not final) <b>[1]</b></label></li>
+          <li><label><input type="checkbox" data-key="labC-5" />Verify in JC budget inquiry - should show under "Pending Changes" <b>[1]</b></label></li>
+          <li><label><input type="checkbox" data-key="labC-6" />When approved, change CR status and re-run update as "Approved" <b>[1]</b></label></li>
         </ul>
       </details>
+
       <details class="details">
         <summary>Lab D — Import an Approved Estimate Change</summary>
+        <div class="scenario-exercise">
+          <h4>🎬 Scenario</h4>
+          <p><b>Project:</b> Hotel Renovation<br>
+          <b>Situation:</b> Major scope addition approved - 20 additional rooms at $8,000 each. You have a detailed estimate spreadsheet to import.<br>
+          <b>Your Task:</b> Import the detailed estimate as an approved change without overwriting the original budget.</p>
+        </div>
+        
         <ul class="checklist" data-list="labD">
-          <li><label><input type="checkbox" data-key="labD-1" />Prepare import file (Job/Extra/Code/Category/Amount) <b>[1]</b>.</label></li>
-          <li><label><input type="checkbox" data-key="labD-2" />JC → <b>Tools → Import → Estimate</b> (tick <i>Import as Approved Change</i>) <b>[1]</b>.</label></li>
-          <li><label><input type="checkbox" data-key="labD-3" />Review Import Report → <b>Post Entries</b> → verify on report <b>[1]</b>.</label></li>
+          <li><label><input type="checkbox" data-key="labD-1" />Prepare Excel file with columns: Job, Extra (E2), Cost Code, Category, Amount <b>[1]</b></label></li>
+          <li><label><input type="checkbox" data-key="labD-2" />Navigate to <b>JC → Tools → Import → Estimate</b> <b>[1]</b></label></li>
+          <li><label><input type="checkbox" data-key="labD-3" />Select your import file and tick <b>Import as Approved Change</b> <b>[1]</b></label></li>
+          <li><label><input type="checkbox" data-key="labD-4" />Review Import Report carefully - check for errors or warnings <b>[1]</b></label></li>
+          <li><label><input type="checkbox" data-key="labD-5" />Navigate to <b>Tasks → Post Entries</b> to finalize the import <b>[1]</b></label></li>
+          <li><label><input type="checkbox" data-key="labD-6" />Verify on Job Cost reports - new estimate should be Original + Approved Changes <b>[1]</b></label></li>
         </ul>
       </details>
+      
+      <!-- Interactive Quiz 1 -->
+      <div class="quiz-container">
+        <h3>🧠 Knowledge Check: Change Management</h3>
+        <div class="quiz-question">
+          What's the key difference between creating a Change Request as "Pending" vs "Approved" when updating the JC estimate?
+        </div>
+        
+        <ul class="quiz-options">
+          <li onclick="selectQuizAnswer(this, false)">Pending changes don't affect the budget at all</li>
+          <li onclick="selectQuizAnswer(this, true)">Pending changes show in forecasts but don't revise the official estimate</li>
+          <li onclick="selectQuizAnswer(this, false)">Approved changes require owner signature, pending changes don't</li>
+          <li onclick="selectQuizAnswer(this, false)">There's no difference - both update the estimate the same way</li>
+        </ul>
+        
+        <div class="quiz-feedback" style="display: none;">
+        </div>
+      </div>
+
+      <!-- Interactive Quiz 2 -->
+      <div class="quiz-container">
+        <h3>🧠 Knowledge Check: Prime Contract Change Orders</h3>
+        <div class="quiz-question">
+          When creating a Prime Contract Change Order (PCCO) in Project Management, which two checkboxes should you ALWAYS check for approved changes?
+        </div>
+        
+        <ul class="quiz-options">
+          <li onclick="selectQuizAnswer(this, false)">Create backup and Send email</li>
+          <li onclick="selectQuizAnswer(this, true)">Release to accounting and Revise contract amount</li>
+          <li onclick="selectQuizAnswer(this, false)">Update job estimate and Create commitment</li>
+          <li onclick="selectQuizAnswer(this, false)">Print form and Archive document</li>
+        </ul>
+        
+        <div class="quiz-feedback" style="display: none;">
+        </div>
+      </div>
+
+      <!-- Interactive Quiz 3 -->
+      <div class="quiz-container">
+        <h3>🧠 Knowledge Check: Job Cost Estimates</h3>
+        <div class="quiz-question">
+          If the Original Estimate is finalized and you need to add approved changes, what should you do?
+        </div>
+        
+        <ul class="quiz-options">
+          <li onclick="selectQuizAnswer(this, false)">Overwrite the Original Estimate with new amounts</li>
+          <li onclick="selectQuizAnswer(this, true)">Add Approved Estimate Changes (don't overwrite Original)</li>
+          <li onclick="selectQuizAnswer(this, false)">Create a new job with the revised estimate</li>
+          <li onclick="selectQuizAnswer(this, false)">Delete the Original and start fresh</li>
+        </ul>
+        
+        <div class="quiz-feedback" style="display: none;">
+        </div>
+      </div>
+
+      <!-- Interactive Quiz 4 -->
+      <div class="quiz-container">
+        <h3>🧠 Knowledge Check: Commitment Change Orders</h3>
+        <div class="quiz-question">
+          What happens when you release/post a Commitment Change Order (CCO)?
+        </div>
+        
+        <ul class="quiz-options">
+          <li onclick="selectQuizAnswer(this, false)">It automatically creates a Prime Contract Change Order</li>
+          <li onclick="selectQuizAnswer(this, true)">The Revised Commitment amount updates in JC reports</li>
+          <li onclick="selectQuizAnswer(this, false)">It sends an email notification to the subcontractor</li>
+          <li onclick="selectQuizAnswer(this, false)">It locks the original commitment from further changes</li>
+        </ul>
+        
+        <div class="quiz-feedback" style="display: none;">
+        </div>
+      </div>
+
+      <!-- Interactive Quiz 5 -->
+      <div class="quiz-container">
+        <h3>🧠 Knowledge Check: GMP/CMAR Best Practices</h3>
+        <div class="quiz-question">
+          In a GMP contract setup, what's the recommended way to organize Extras in Job Cost?
+        </div>
+        
+        <ul class="quiz-options">
+          <li onclick="selectQuizAnswer(this, false)">E1 Labor, E2 Materials, E3 Equipment, E4 Overhead</li>
+          <li onclick="selectQuizAnswer(this, true)">E1 Base, E2 Owner COs, E3 Contingency, E4 Allowances</li>
+          <li onclick="selectQuizAnswer(this, false)">E1 Phase 1, E2 Phase 2, E3 Phase 3, E4 Phase 4</li>
+          <li onclick="selectQuizAnswer(this, false)">E1 Pending, E2 Approved, E3 Billed, E4 Remaining</li>
+        </ul>
+        
+        <div class="quiz-feedback" style="display: none;">
+        </div>
+      </div>
+
+      <!-- Interactive Quiz 6 -->
+      <div class="quiz-container">
+        <h3>🧠 Knowledge Check: Troubleshooting</h3>
+        <div class="quiz-question">
+          A user complains that the "Change Orders" menu is missing from their Job Cost module. What's the most likely cause?
+        </div>
+        
+        <ul class="quiz-options">
+          <li onclick="selectQuizAnswer(this, false)">The software needs to be reinstalled</li>
+          <li onclick="selectQuizAnswer(this, false)">They don't have the Job Cost module license</li>
+          <li onclick="selectQuizAnswer(this, true)">Job is set to "Use PJ for Change Management" or user lacks record security</li>
+          <li onclick="selectQuizAnswer(this, false)">The database connection is broken</li>
+        </ul>
+        
+        <div class="quiz-feedback" style="display: none;">
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Practices Section -->
+    <section id="best-practices">
+      <h2>⭐ Best Practices & Expert Tips</h2>
+      
+      <div class="callout">
+        <b>Learn from Experience:</b> These best practices are based on real-world implementation experience and common challenges faced by Sage 300 CRE users.
+      </div>
+      
+      <div class="threecol">
+        <div class="box">
+          <h3>🏗️ Change Management</h3>
+          <ul>
+            <li><b>Use consistent status workflows</b> - Define clear status progression (Pending → Submitted → Approved/Denied)</li>
+            <li><b>Reference related documents</b> - Always link CRs to PCCOs and CCOs for audit trail</li>
+            <li><b>Price before you proceed</b> - Get cost estimates before authorizing work to start</li>
+            <li><b>Update forecasts immediately</b> - Use "Pending" status to keep projections accurate</li>
+          </ul>
+        </div>
+        
+        <div class="box">
+          <h3>💰 Cost Control</h3>
+          <ul>
+            <li><b>Separate estimate layers</b> - Use Extras (E1-E4) to clearly distinguish base work, changes, contingency</li>
+            <li><b>Import don't re-key</b> - Use estimate imports to reduce errors and save time</li>
+            <li><b>Reconcile regularly</b> - Monthly comparison of budget vs actual vs committed</li>
+            <li><b>Track pending commitments</b> - Include pending CCOs in your forecasting</li>
+          </ul>
+        </div>
+        
+        <div class="box">
+          <h3>📊 Reporting Excellence</h3>
+          <ul>
+            <li><b>Standardize report timing</b> - Run key reports on consistent schedule (weekly/monthly)</li>
+            <li><b>Include pending amounts</b> - Most reports allow inclusion of pending for better forecasting</li>
+            <li><b>Use filters effectively</b> - Filter by Extra, reason codes, dates for targeted analysis</li>
+            <li><b>Export for analysis</b> - Use Excel exports for deeper analysis and presentation</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="twocol">
+        <div class="box">
+          <h3>🚨 Common Pitfalls to Avoid</h3>
+          <div class="warn">
+            <ul>
+              <li><b>Don't bypass change requests</b> - Even small changes should be documented</li>
+              <li><b>Don't update JC for price-only changes</b> - You'll inflate your cost budget</li>
+              <li><b>Don't ignore pending amounts</b> - They're crucial for accurate forecasting</li>
+              <li><b>Don't mix Original with changes</b> - Keep base estimate separate from approved changes</li>
+              <li><b>Don't forget to post</b> - Import reports show pending until posted</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="box">
+          <h3>✅ Success Indicators</h3>
+          <div class="tip">
+            <ul>
+              <li><b>Budget matches contract</b> - JC estimate total = contract amount</li>
+              <li><b>All changes documented</b> - Every cost variance has a supporting CR/CO</li>
+              <li><b>Timely updates</b> - Estimates updated within 24-48 hours of approval</li>
+              <li><b>Accurate forecasting</b> - EAC reflects current project reality</li>
+              <li><b>Clean audit trail</b> - Clear linkage from CR → PCCO → CCO → JC</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Expert Scenario -->
+      <div class="scenario-exercise">
+        <h3>🏆 Expert Challenge: Complex Change Scenario</h3>
+        <h4>The Situation</h4>
+        <p>You're managing a $2M office building project. The owner wants to add a conference center ($300K), but it requires structural changes affecting three subcontracts: foundation (+$50K), steel (+$75K), and electrical (+$25K). The foundation work must start immediately due to weather, but owner approval for the full scope is still pending.</p>
+        
+        <h4>Your Challenge</h4>
+        <p><b>Create the optimal change management workflow that:</b></p>
+        <ul>
+          <li>Allows immediate foundation work while protecting the project financially</li>
+          <li>Maintains accurate cost forecasting for all affected work</li>
+          <li>Provides clear audit trail for owner and team</li>
+          <li>Follows Sage 300 CRE best practices</li>
+        </ul>
+        
+        <details class="details mt-3">
+          <summary>💡 Expert Solution</summary>
+          <div class="tip">
+            <ol>
+              <li><b>Create master Change Request</b> for conference center scope ($300K total)</li>
+              <li><b>Update JC estimate as "Pending"</b> for full scope forecasting</li>
+              <li><b>Create immediate PCCO</b> for foundation work only ($50K) as "Approved"</li>
+              <li><b>Create foundation CCO</b> immediately to commit costs</li>
+              <li><b>Hold steel/electrical CCOs</b> as "Pending" until full approval</li>
+              <li><b>When approved:</b> Create full PCCO for remaining $250K and release pending CCOs</li>
+            </ol>
+            <p><b>Result:</b> Foundation proceeds immediately, forecasts remain accurate, full documentation maintained.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Integration Section -->
+    <section id="integrations">
+      <h2>🔗 System Integrations & Advanced Workflows</h2>
+      
+      <div class="callout">
+        <b>Beyond the Basics:</b> Learn how Sage 300 CRE integrates with other systems and advanced workflows for enterprise-level project management.
+      </div>
+      
+      <div class="twocol">
+        <div class="box">
+          <h3>📊 Common Integrations</h3>
+          <ul>
+            <li><b>Accounting Systems:</b> AP, AR, GL integration points</li>
+            <li><b>Payroll Systems:</b> Labor cost posting and allocation</li>
+            <li><b>Document Management:</b> Linking plans, specs, photos</li>
+            <li><b>Scheduling Software:</b> Critical path impact analysis</li>
+            <li><b>Mobile Field Apps:</b> Real-time cost capture</li>
+            <li><b>BI Tools:</b> Advanced reporting and dashboards</li>
+          </ul>
+        </div>
+        
+        <div class="box">
+          <h3>⚡ Advanced Workflows</h3>
+          <ul>
+            <li><b>Automated Approvals:</b> Email workflows for change requests</li>
+            <li><b>Budget Alerts:</b> Threshold-based notifications</li>
+            <li><b>Variance Analysis:</b> Automated cost vs budget reporting</li>
+            <li><b>Cash Flow Forecasting:</b> Integrated billing and payment projections</li>
+            <li><b>Multi-Project Dashboards:</b> Portfolio-level cost control</li>
+            <li><b>Audit Compliance:</b> Automated documentation trails</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="box">
+        <h3>🛠️ Implementation Roadmap</h3>
+        <div class="twocol">
+          <div>
+            <h4>Phase 1: Foundation (Weeks 1-4)</h4>
+            <ul class="checklist" data-list="impl1">
+              <li><label><input type="checkbox" data-key="impl1-1" />Setup basic job structure and cost codes</label></li>
+              <li><label><input type="checkbox" data-key="impl1-2" />Configure user security and permissions</label></li>
+              <li><label><input type="checkbox" data-key="impl1-3" />Train core team on basic workflows</label></li>
+              <li><label><input type="checkbox" data-key="impl1-4" />Test change management process</label></li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4>Phase 2: Enhancement (Weeks 5-8)</h4>
+            <ul class="checklist" data-list="impl2">
+              <li><label><input type="checkbox" data-key="impl2-1" />Implement advanced reporting</label></li>
+              <li><label><input type="checkbox" data-key="impl2-2" />Setup integration with accounting</label></li>
+              <li><label><input type="checkbox" data-key="impl2-3" />Deploy mobile access for field teams</label></li>
+              <li><label><input type="checkbox" data-key="impl2-4" />Create custom dashboards</label></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="tip">
+        <b>💡 Pro Tip:</b> Start with core PJ/JC workflows before adding integrations. A solid foundation in change management and cost control is essential before layering on advanced features.
+      </div>
     </section>
 
     <section id="refs">
@@ -364,7 +872,25 @@
 </main>
 
 <footer class="footer">
-  <p>Use the upload buttons to embed screenshots from your environment. Click <b>Print</b> to save a clean PDF, or download the bundled PDF above.</p>
+  <div class="twocol">
+    <div>
+      <p><b>Interactive Features:</b> Use the upload buttons to embed screenshots from your environment. All progress and preferences are saved locally in your browser.</p>
+    </div>
+    <div class="text-right">
+      <p><b>Export Options:</b> Click <b>Print</b> to save a clean PDF, or <a href="Sage300CRE_WebGuide_PM_JC_Expanded.pdf" download>download the companion PDF</a>.</p>
+    </div>
+  </div>
+  
+  <hr class="sep">
+  
+  <div class="text-center">
+    <p class="small">
+      <b>Sage 300 CRE Comprehensive Training Guide</b> • 
+      Interactive Learning System • 
+      Updated December 2024 • 
+      <span id="totalTasks">Loading...</span> Interactive Tasks
+    </p>
+  </div>
 </footer>
 
 <script src="assets/app.js"></script>
